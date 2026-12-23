@@ -33,9 +33,18 @@ globe:'<path class="ln" d="M12 3.5a8.500 8.500 0 100 17 8.500 8.500 0 000-17M3.5
 book:'<path d="M11 6.300C8.500 4.600 5.500 4.500 3 5.500v13c2.700-.9 5.500-.7 8 .9zM13 6.300c2.500-1.700 5.500-1.800 8-.8v13c-2.700-.9-5.500-.7-8 .9z"/>',
 beads:'<g><circle cx="12" cy="3.5" r="2"/><circle cx="17" cy="5.5" r="2"/><circle cx="19" cy="10" r="2"/><circle cx="17" cy="14.5" r="2"/><circle cx="12" cy="16" r="2.3"/><circle cx="7" cy="14.5" r="2"/><circle cx="5" cy="10" r="2"/><circle cx="7" cy="5.5" r="2"/></g><path class="ln" d="M12 18v2M10.500 22l1.500-2 1.500 2"/>',
 search:'<path class="ln w" d="M10.500 4.500a6 6 0 100 12 6 6 0 000-12M15 15l5 5"/>',
-theme:'<path class="ln" d="M12 3.500a8.500 8.500 0 100 17 8.500 8.500 0 000-17"/><path d="M12 6a6 6 0 010 12z"/>'};
+theme:'<path class="ln" d="M12 3.500a8.500 8.500 0 100 17 8.500 8.500 0 000-17"/><path d="M12 6a6 6 0 010 12z"/>',
+tg:'<path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>'};
 
 Object.assign(T,{home:["خانه","الرئيسية","Home"],terms:["شرایط استفاده","شروط الاستخدام","Terms of Use"],privacy:["حریم خصوصی","الخصوصية","Privacy"],legal:["بیانیهٔ حقوقی","بيان قانوني","Legal Statement"],themeT:["پوسته","السمة","Theme"],autoNote:["حالت خودکار از تنظیم دستگاه شما پیروی می‌کند.","الوضع التلقائي يتبع إعداد جهازك.","Auto follows your device setting."],find:["جست‌وجو","بحث","Search"],system:["زبان دستگاه","لغة الجهاز","System"],updated:["آخرین به‌روزرسانی: ۲۳ دسامبر ۲۰۲۶","آخر تحديث: ٢٣ ديسمبر ٢٠٢٦","Last updated 23 December 2026"],contact:["تماس","التواصل","Contact"]});
+Object.assign(T,{appsT:["برنامه‌ها و پروژه‌های من","التطبيقات ومشاريعي","My apps and projects"],pIos:["آیفون","آيفون","iPhone"],pAnd:["اندروید","أندرويد","Android"],pWin:["ویندوز","ويندوز","Windows"],fromGh:["دریافت از گیت‌هاب","التنزيل من GitHub","Download from GitHub"],fromMs:["دریافت از مایکروسافت استور","الحصول عليه من متجر مايكروسوفت","Get it from Microsoft Store"],reach:["ارتباط و گزارش","التواصل والبلاغ","Contact & reports"],reachP:["برای همکاری، پیشنهاد یا هر پرسشی بنویسید. اگر در سایت یا برنامه‌ها مشکلی دیدید، همان‌جا گزارش دهید تا درستش کنم.","للتنسيق أو الاقتراح أو أي سؤال اكتب لي. وإن وجدت مشكلة في الموقع أو التطبيقات فأبلغني لأصلحها.","For collaboration, a suggestion or any question, write to me. If you find a problem on the site or in the apps, report it and I’ll fix it."],reachNote:["هر پیام را خودم می‌خوانم و پاسخ می‌دهم.","أقرأ كل رسالة وأجيب عليها بنفسي.","I read and answer every message myself."]});
+const BI={
+tg:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>',
+gh:'<svg viewBox="0 0 496 512" aria-hidden="true"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 389.9 8 244.8 8z"/></svg>',
+apple:'<svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>',
+ms:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.6h16l-1.2 12.1a2 2 0 0 1-2 1.9H7.2a2 2 0 0 1-2-1.9z"/><path d="M8.6 7.6V6a3.4 3.4 0 0 1 6.8 0v1.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><g fill="#2486e0"><rect x="9.2" y="11.4" width="3.6" height="3.6" rx=".7"/><rect x="13.6" y="11.4" width="3.6" height="3.6" rx=".7"/><rect x="9.2" y="15.8" width="3.6" height="3.6" rx=".7"/><rect x="13.6" y="15.8" width="3.6" height="3.6" rx=".7"/></g></svg>',
+win:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.6 10.6 4.5v6.9H3zM11.9 4.3 21 3v8.4h-9.1zM3 12.6h7.6v6.9L3 18.4zM11.9 12.6H21V21l-9.1-1.3z"/></svg>',
+and:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10h10.8v7.2a2.4 2.4 0 0 1-2.4 2.4H9a2.4 2.4 0 0 1-2.4-2.4z"/><path d="M7.4 9.4a4.6 4.6 0 0 1 9.2 0z"/><rect x="3.2" y="10.6" width="2.2" height="5.4" rx="1.1"/><rect x="18.6" y="10.6" width="2.2" height="5.4" rx="1.1"/></svg>'};
 const D={
 terms:[
 [["استفاده از سایت","استخدام الموقع","Using the site"],["این سایت کارهای یاسر را معرفی می‌کند و استفاده از آن رایگان است.","يعرّف هذا الموقع بأعمال ياسر، واستخدامه مجاني.","This site presents Yaser’s work and is free to use."]],
@@ -48,8 +57,8 @@ privacy:[
 legal:[
 [["مالکیت","الملكية","Ownership"],["طراحی و متن‌های این سایت متعلق به سازندهٔ آن است.","تصميم الموقع ونصوصه ملك لصانعه.","The design and text of this site belong to its author."]],
 [["نام‌های دیگران","علامات الغير","Third-party names"],["نام‌های iPhone، Android و Windows متعلق به صاحبانشان است و این سایت وابسته به آنان نیست.","أسماء iPhone وAndroid وWindows ملك لأصحابها، ولا ارتباط لهذا الموقع بهم.","iPhone, Android and Windows belong to their owners; this site is not affiliated with them."]]]};
-Object.assign(I,{doc:'<path d="M6 3h8l5 5v13H6z"/><path class="cut" d="M13.500 3.500V9H19"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path class="ln" d="M8 10V7.500a4 4 0 018 0V10"/>',info:'<circle cx="12" cy="12" r="9"/><path class="cut w" d="M12 11v5M12 7.500h.01"/>'});
-Object.assign(T,{brand:["اپ‌های یاسر","تطبيقات ياسر","Yaser Apps"],support:["حمایت مالی","الدعم المالي","Support"],supportP:["اگر این برنامه‌ها برایتان سودمند است، می‌توانید از ادامهٔ ساخت آن‌ها حمایت کنید.","إن نفعتك هذه التطبيقات فيمكنك دعم استمرار تطويرها.","If these apps help you, you can support their development."],donate:["حمایت می‌کنم","ادعم الآن","Donate"],donateSoon:["راه پرداخت هنوز اضافه نشده است","لم تُضف وسيلة الدفع بعد","A payment method hasn’t been added yet"],rights:["همهٔ حقوق محفوظ است.","جميع الحقوق محفوظة.","All rights reserved."],noShots:["عکس‌های نسخهٔ اندروید هنوز اضافه نشده است.","لم تُضف صور نسخة أندرويد بعد.","Android screenshots haven’t been added yet."]});
+Object.assign(I,{doc:'<path d="M6 3h8l5 5v13H6z"/><path class="cut" d="M13.500 3.500V9H19"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path class="ln" d="M8 10V7.500a4 4 0 018 0V10"/>',info:'<circle cx="12" cy="12" r="9"/><path class="cut w" d="M12 11v5M12 7.500h.01"/>',mail:'<rect class="ln" x="3.4" y="5.4" width="17.2" height="13.2" rx="3"/><path class="ln" d="m4.6 7.8 7.4 5.4 7.4-5.4"/>'});
+Object.assign(T,{brand:["پروژه‌ها","المشاريع","Projects"],support:["حمایت مالی","الدعم المالي","Support"],supportP:["اگر این برنامه‌ها برایتان سودمند است، می‌توانید از ادامهٔ ساخت آن‌ها حمایت کنید.","إن نفعتك هذه التطبيقات فيمكنك دعم استمرار تطويرها.","If these apps help you, you can support their development."],donate:["حمایت می‌کنم","ادعم الآن","Donate"],donateSoon:["راه پرداخت هنوز اضافه نشده است","لم تُضف وسيلة الدفع بعد","A payment method hasn’t been added yet"],rights:["همهٔ حقوق محفوظ است.","جميع الحقوق محفوظة.","All rights reserved."],noShots:["عکس‌های نسخهٔ اندروید هنوز اضافه نشده است.","لم تُضف صور نسخة أندرويد بعد.","Android screenshots haven’t been added yet."]});
 Object.assign(I,{gear:'<path fill-rule="evenodd" d="M19.61 9.89L22.25 10.24L22.25 13.76L19.61 14.11L18.87 15.89L20.49 18.00L18.00 20.49L15.89 18.87L14.11 19.61L13.76 22.25L10.24 22.25L9.89 19.61L8.11 18.87L6.00 20.49L3.51 18.00L5.13 15.89L4.39 14.11L1.75 13.76L1.75 10.24L4.39 9.89L5.13 8.11L3.51 6.00L6.00 3.51L8.11 5.13L9.89 4.39L10.24 1.75L13.76 1.75L14.11 4.39L15.89 5.13L18.00 3.51L20.49 6.00L18.87 8.11ZM8.4 12a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0-7.2 0Z"/>',heart:'<path d="M12 20.500S3 15 3 8.800C3 6 5 4 7.600 4c1.900 0 3.500 1 4.400 2.600C12.900 5 14.500 4 16.400 4 19 4 21 6 21 8.800c0 6.200-9 11.700-9 11.700z"/>'});
 Object.assign(T,{platform:["انتخاب سکو","اختر المنصة","Choose platform"]});
 Object.assign(T,{tg:["تلگرام","تيليجرام","Telegram"],mail:["ایمیل","البريد الإلكتروني","Email"],msStore:["دریافت از استور","احصل عليه من المتجر","Get it from the Store"],paypalD:["پرداخت با حساب PayPal","الدفع بحساب PayPal","Pay with PayPal"],otherPay:["راه دیگر پرداخت","طريقة دفع أخرى","Another way to pay"],otherPayD:["در تلگرام پیام دهید تا هماهنگ کنیم.","راسلني على تيليجرام لنتفق.","Message me on Telegram to arrange it."]});
@@ -75,7 +84,7 @@ function paint(){
   if($("#langs"))$("#langs").innerHTML=opt("auto",lp==="auto","",T.system[l]+` · <span lang="${L[sys]}">${NATIVE[sys]}</span>`)+L.map((v,i)=>opt(v,lp===v,"",NAMES[i][l],`<span lang="${v}">${NATIVE[i]}</span>`)).join("");
   const d=$("[data-doc]");
   if(d){const u=LINKS.contact;d.innerHTML=`<small class="muted">${T.updated[l]}</small>`+D[d.dataset.doc].map(([h,p])=>`<h3>${h[l]}</h3><p>${p[l]}</p>`).join("")+`<h3>${T.contact[l]}</h3><p><a class="lnk" href="${u}" target="_blank" rel="noopener">${T.tg[l]}: <bdi>@YBAKHTIAR</bdi></a><br><a class="lnk" href="${LINKS.email}"><bdi>mail@yaser.tr</bdi></a></p>`}
-  const p=document.body.dataset.page,t=p==="index"?"":T[{support:"support",azkar:"a1",quran:"a2",apps:"apps",how:"how",settings:"set",appearance:"look",language:"lang"}[p]||p][l];
+  const p=document.body.dataset.page,t=p==="index"?"":T[{support:"support",azkar:"a1",quran:"a2",apps:"apps",how:"how",settings:"set",appearance:"look",language:"lang",contact:"reach"}[p]||p][l];
   document.title=t?t+" | "+T.brand[l]:T.brand[l]+" | Yaser.tr";
 }
 let closeMenus=()=>{};
@@ -84,7 +93,7 @@ let closeMenus=()=>{};
   const p=document.body.dataset.page.replace(/^(azkar|quran)$/,"apps");
   const line={index:'<path d="m3 11 9-7 9 7M5.5 9.5V20h13V9.5M10 20v-6h4v6"/>',apps:'<path d="M12 3 4 7.5v9L12 21l8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>',how:'<path d="M5 20v-6M12 20V4M19 20V10"/>',language:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18"/>',more:'<path stroke-width="3.4" d="M5 12h.01M12 12h.01M19 12h.01"/>'};
   const col={index:"#0a84ff",apps:"#a550d8",how:"#33c25a",language:"#ff9a0a",more:"#8b8b91"};
-  const inMore=["appearance","terms","privacy","legal","settings","support"];
+  const inMore=["appearance","terms","privacy","legal","settings","support","contact"];
   const item=(id,href,key)=>`<a href="${href}" style="--tc:${col[id]}"${p===id?' class="on" aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${line[id]}</svg><span data-i="${key}"></span></a>`;
   const link=(href,c,ic,key)=>`<a ${href}><span class="ic ${c}" data-ic="${ic}"></span><span data-i="${key}"></span></a>`;
   const page=(id,c,ic,key)=>link(`href="${id}.html"${p===id?' class="on" aria-current="page"':""}`,c,ic,key);
@@ -106,7 +115,7 @@ let closeMenus=()=>{};
 const lb=document.createElement("dialog");lb.id="lb";lb.innerHTML='<img alt=""><button type="button" data-ph="close">×</button>';document.body.append(lb);lb.onclick=()=>lb.close();
 $("main").insertAdjacentHTML("afterend",`<footer><a href="support.html" data-i="support"></a><p>© ${new Date().getFullYear()} <span data-i="brand"></span>. <span data-i="rights"></span></p></footer>`);
 function filter(sel,t){$$(sel).forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(t.trim().toLowerCase()))}
-const TRAIL={apps:["apps"],azkar:["apps","a1"],quran:["apps","a2"],how:["how"],support:["support"],settings:["set"],appearance:["set","look"],language:["set","lang"],terms:["set","terms"],privacy:["set","privacy"],legal:["set","legal"]};
+const TRAIL={apps:["apps"],azkar:["apps","a1"],quran:["apps","a2"],how:["how"],support:["support"],settings:["set"],appearance:["set","look"],language:["set","lang"],contact:["set","reach"],terms:["set","terms"],privacy:["set","privacy"],legal:["set","legal"]};
 const HREF={apps:"apps.html",set:"settings.html"};
 function crumbs(pg){
   const t=TRAIL[pg],box=$("main .page");if(!t||!box)return;
@@ -118,12 +127,13 @@ function setup(){
   crumbs(document.body.dataset.page);
   const pg=document.body.dataset.page,isApp=["azkar","quran"].includes(pg),sec=isApp?"apps":pg;
   $$("[data-ic]").forEach(e=>e.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${I[e.dataset.ic]}</svg>`);
+  $$("[data-bi]").forEach(e=>e.innerHTML=BI[e.dataset.bi]);
   $$("[data-pay]").forEach(a=>a.hidden=!LINKS[a.dataset.link]);
   $$("[data-link]").forEach(a=>{const u=LINKS[a.dataset.link];if(!u)return a.setAttribute("aria-disabled","true");a.href=u;if(/^https?:/.test(u)){a.target="_blank";a.rel="noopener"}});
-  const inSet=["appearance","language","terms","privacy","legal"].includes(pg);
+  const inSet=["appearance","language","terms","privacy","legal","contact"].includes(pg);
   $$(".tab[href]").forEach(a=>{const h=a.getAttribute("href");a.classList.toggle("on",h===sec+".html"||(h==="settings.html"&&inSet))});
   $$(".tabbar a,.sheet a[href]").forEach(a=>{const on=a.getAttribute("href")===sec+".html";a.classList.toggle("on",on);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
-  $("#moreBtn").classList.toggle("on",["appearance","terms","privacy","legal","settings","support"].includes(pg));
+  $("#moreBtn").classList.toggle("on",["appearance","terms","privacy","legal","settings","support","contact"].includes(pg));
   const ns=$("#navsearch");ns.hidden=pg==="index";ns.querySelector("input").value="";
   paint();
   const q=$("#q"),v=new URLSearchParams(location.search).get("q");if(q&&v){q.value=v;filter(".item",v)}
@@ -148,7 +158,7 @@ async function go(url,push,y=0){
     swap();
   }catch(e){push?location.assign(url):location.reload()}
 }
-if(location.protocol!=="file:")addEventListener("load",()=>["index","apps","how","azkar","quran","settings","appearance","language","support","terms","privacy","legal"].forEach(p=>fetchPage(p+".html").catch(()=>{})));
+if(location.protocol!=="file:")addEventListener("load",()=>["index","apps","how","azkar","quran","settings","appearance","language","support","contact","terms","privacy","legal"].forEach(p=>fetchPage(p+".html").catch(()=>{})));
 history.scrollRestoration="manual";
 addEventListener("popstate",e=>go(location.href,false,e.state?.y));
 document.addEventListener("click",e=>{
