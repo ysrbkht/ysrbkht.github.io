@@ -6,7 +6,7 @@ const T={
 apps:["برنامه‌ها","التطبيقات","Apps"],how:["روش کار","طريقة العمل","How I work"],more:["بیشتر","المزيد","More"],talk:["گفت‌وگو با من","تحدّث معي","Talk to me"],set:["تنظیمات","الإعدادات","Settings"],
 sub:["از یک دشواریِ واقعی، تا ابزاری ساده","من صعوبةٍ حقيقية إلى أداةٍ بسيطة","From a real problem to a simple tool"],
 ph:["جست‌وجوی برنامه…","ابحث عن تطبيق…","Search apps…"],
-chip1:["اپ‌های قرآنی","تطبيقات قرآنية","Quran apps"],chip2:["ساخته‌شده با کمک هوش مصنوعی","بمساعدة الذكاء الاصطناعي","Built with AI’s help"],
+chip1:["اپ‌های قرآنی و کاربردی","تطبيقات قرآنية وعملية","Quran & practical apps"],chip2:["ساخته‌شده با کمک هوش مصنوعی","بمساعدة الذكاء الاصطناعي","Built with AI’s help"],
 n2:["۲","٢","2"],n3:["۳","٣","3"],n4:["۴","٤","4"],
 plat:["سکو: آیفون، اندروید، ویندوز","منصات: آيفون وأندرويد وويندوز","Platforms: iPhone, Android, Windows"],langs:["زبان سایت","لغات الموقع","Site languages"],steps:["گام از مشکل تا انتشار","خطوات من المشكلة إلى النشر","Steps from problem to release"],all:["همه","الكل","All"],
 intro:["من یاسر هستم؛ اپلیکیشن و ابزار می‌سازم و از هوش مصنوعی کمک می‌گیرم تا کارهای دشوار آسان‌تر شوند.","أنا ياسر، أصنع التطبيقات والأدوات مستعينًا بالذكاء الاصطناعي لتصير الأعمال الصعبة أيسر.","I’m Yaser. I build apps and tools with help from AI, to make difficult work easier."],
@@ -70,7 +70,7 @@ function paint(){
   $$("[data-al]").forEach(e=>e.setAttribute("aria-label",T[e.dataset.al][l]));
   $$("[data-ph]").forEach(e=>{e.placeholder=T[e.dataset.ph][l];e.setAttribute("aria-label",e.placeholder)});
   if($("#themeName"))$("#themeName").textContent=T[th][l];
-  if($("#langName")){$("#langName").textContent=NATIVE[l];$("#langName").lang=L[l]}
+  if($("#langName")){$("#langName").textContent=(lp==="auto"?T.system[l]+" · ":"")+NATIVE[l];$("#langName").lang=L[l]}
   if($("#themes"))$("#themes").innerHTML=["light","auto","dark"].map(v=>opt(v,th===v,svg(TI[v]),T[v][l])).join("");
   if($("#langs"))$("#langs").innerHTML=opt("auto",lp==="auto","",T.system[l]+` · <span lang="${L[sys]}">${NATIVE[sys]}</span>`)+L.map((v,i)=>opt(v,lp===v,"",NAMES[i][l],`<span lang="${v}">${NATIVE[i]}</span>`)).join("");
   const d=$("[data-doc]");

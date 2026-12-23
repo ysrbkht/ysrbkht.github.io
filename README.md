@@ -5,14 +5,19 @@ Static site for GitHub Pages (no build step).
 ```
 index.html
 assets/css/style.css     design
-assets/js/config.js      <-- put your download links here
-assets/js/i18n.js        <-- texts in Persian / Arabic / English
-assets/js/app.js         logic (language, theme, rendering)
-assets/img/favicon.svg
+assets/js/app.js         texts (T) and download links (LINKS)
+assets/img/…             screenshots and app icons
+assets/fonts/…           Vazirmatn + Noto Kufi Arabic (woff2)
 ```
 
 ## ویرایش لینک‌ها
-فایل `assets/js/config.js` را باز کنید و به‌جای `#` لینک واقعی را بگذارید. فایل‌های APK و EXE را در پوشهٔ `downloads/` بگذارید یا از GitHub Releases استفاده کنید.
+همهٔ لینک‌ها در بالای `assets/js/app.js`، در شیء `LINKS` هستند (`azkarIos`، `azkarAndroid`، `quranWindows`، …). لینکی که خالی بماند، در صفحه به‌صورت غیرفعال دیده می‌شود.
+
+## ویرایش متن‌ها
+متن‌ها در همان فایل، در شیء `T`، هرکدام سه‌ستونی‌اند: `[فارسی، عربی، انگلیسی]`. متن‌های صفحه‌های حقوقی در شیء `D` پایین همان فایل‌اند.
+
+## پس از هر تغییر
+شمارهٔ `?v=` انتهای لینک `style.css` و `app.js` را در همهٔ صفحه‌ها یکی زیاد کنید (مثلاً `?v=8`)، وگرنه مرورگر نسخهٔ قدیمی را از حافظه می‌خواند.
 
 ## انتشار
 1. همهٔ فایل‌ها را در ریشهٔ مخزن گیت‌هاب بگذارید.

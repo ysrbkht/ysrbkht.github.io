@@ -135,13 +135,14 @@ h1{font-size:46px;letter-spacing:-.5px}h1 sup{font-size:18px;font-weight:700}
 @media(max-width:860px){
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 
-/* سربرگ شناور */
-header{background:none;border:0;padding:calc(6px + env(safe-area-inset-top,0px)) 14px 0;top:0}
-.bar{height:52px;padding-inline:12px 8px;gap:8px;background:var(--nav);border:1px solid #8881;border-radius:99px;box-shadow:0 4px 18px #00000012}
+/* سربرگ شناور به سبک تلگرام آیفون */
+header{background:color-mix(in srgb,var(--nav) 84%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);border-bottom:1px solid #8882;padding:calc(4px + env(safe-area-inset-top,0px)) 10px 0;top:0}
+.bar{height:50px;padding-inline:4px;gap:2px;background:none;border:0;border-radius:0;box-shadow:none}
 .tabs,.bar details,.bar>.end .search{display:none}
-.logo{gap:9px;margin:0;font-size:15px}.logo .ic{width:28px;height:28px;border-radius:8px}.logo .ic svg{width:19px;height:19px}
-.end{gap:6px}
-.end .tab{display:grid;place-items:center;width:36px;height:36px;padding:0}
+.logo{gap:9px;margin:0;font-size:17px;font-weight:700}.logo .ic{width:30px;height:30px;border-radius:9px}.logo .ic svg{width:20px;height:20px}
+.end{gap:0}
+.end .tab{display:grid;place-items:center;width:42px;height:42px;padding:0;border-radius:50%;color:var(--link)}
+.end .tab:hover,.end .tab.on{background:color-mix(in srgb,var(--link) 13%,transparent);color:var(--link)}
 
 main{padding:20px 14px 16px}
 
@@ -247,3 +248,9 @@ h2{font-size:24px}
 .crumbs{flex-wrap:wrap;min-height:26px}.crumbs a{color:var(--link);font-weight:600}
 @media(max-width:860px){h2{font-size:22px}}
 @media(max-width:340px){.logo{font-size:13px}}
+
+/* ===== آیکون‌های سربرگ، ساده و آبی مثل تلگرام آیفون ===== */
+@media(max-width:860px){
+.soc{width:42px;height:42px;background:none;color:var(--link)}
+.soc svg{width:23px;height:23px;stroke-width:1.9}
+}
