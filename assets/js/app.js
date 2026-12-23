@@ -82,14 +82,15 @@ let closeMenus=()=>{};
 // نوار پایین موبایل و منوی «بیشتر»
 (()=>{
   const p=document.body.dataset.page.replace(/^(azkar|quran)$/,"apps");
-  const line={index:'<path d="m3 11 9-7 9 7M5.5 9.5V20h13V9.5M10 20v-6h4v6"/>',apps:'<path d="M12 3 4 7.5v9L12 21l8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>',how:'<path d="M5 20v-6M12 20V4M19 20V10"/>',language:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18"/>',more:'<path stroke-width="3.500" d="M5 12h.01M12 12h.01M19 12h.01"/>'};
+  const line={index:'<path d="M12 2.8 2.6 10.9h2.3V21h5.3v-5.7h3.6V21h5.3V10.9h2.3z"/>',apps:'<rect x="3.4" y="3.4" width="7.6" height="7.6" rx="2.2"/><rect x="13" y="3.4" width="7.6" height="7.6" rx="2.2"/><rect x="3.4" y="13" width="7.6" height="7.6" rx="2.2"/><rect x="13" y="13" width="7.6" height="7.6" rx="2.2"/>',how:'<rect x="3.4" y="13.4" width="4.2" height="7.2" rx="1.7"/><rect x="9.9" y="8.4" width="4.2" height="12.2" rx="1.7"/><rect x="16.4" y="3.4" width="4.2" height="17.2" rx="1.7"/>',language:'<circle class="ln" cx="12" cy="12" r="8.6"/><path class="ln" d="M3.4 12h17.2M12 3.4c-4.6 4.7-4.6 12.5 0 17.2 4.6-4.7 4.6-12.5 0-17.2"/>',more:'<circle cx="4.9" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19.1" cy="12" r="1.9"/>'};
+  const col={index:"b",apps:"p",how:"g",language:"o",more:"gray"};
   const inMore=["appearance","terms","privacy","legal","settings","support"];
-  const item=(id,href,key)=>`<a href="${href}"${p===id?' class="on" aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${line[id]}</svg><span data-i="${key}"></span></a>`;
+  const item=(id,href,key)=>`<a href="${href}"${p===id?' class="on" aria-current="page"':""}><i class="tb ${col[id]}"><svg viewBox="0 0 24 24" aria-hidden="true">${line[id]}</svg></i><span data-i="${key}"></span></a>`;
   const link=(href,c,ic,key)=>`<a ${href}><span class="ic ${c}" data-ic="${ic}"></span><span data-i="${key}"></span></a>`;
   const page=(id,c,ic,key)=>link(`href="${id}.html"${p===id?' class="on" aria-current="page"':""}`,c,ic,key);
   document.body.insertAdjacentHTML("beforeend",
     `<div class="sheet" id="sheet" hidden>${page("settings","p","gear","set")}${page("support","o","heart","support")}${page("appearance","b","theme","look")}${page("terms","gray","doc","terms")}${page("privacy","g","lock","privacy")}${page("legal","p","info","legal")}${link('data-link="contact"',"o","chat","talk")}</div>`+
-    `<nav class="tabbar">${item("index","index.html","home")}${item("apps","apps.html","apps")}${item("how","how.html","how")}${item("language","language.html","lang")}<button type="button" id="moreBtn" aria-controls="sheet" aria-expanded="false"${inMore.includes(p)?' class="on"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${line.more}</svg><span data-i="more"></span></button></nav>`);
+    `<nav class="tabbar">${item("index","index.html","home")}${item("apps","apps.html","apps")}${item("how","how.html","how")}${item("language","language.html","lang")}<button type="button" id="moreBtn" aria-controls="sheet" aria-expanded="false"${inMore.includes(p)?' class="on"':""}><i class="tb gray"><svg viewBox="0 0 24 24" aria-hidden="true">${line.more}</svg></i><span data-i="more"></span></button></nav>`);
   const b=$("#moreBtn"),s=$("#sheet");
   const scrim=document.createElement("div");scrim.className="scrim";scrim.hidden=true;document.body.append(scrim);
   const open=v=>{s.hidden=!v;b.setAttribute("aria-expanded",v);sync()};

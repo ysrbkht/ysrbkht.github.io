@@ -247,3 +247,13 @@ h2{font-size:24px}
 .crumbs{flex-wrap:wrap;min-height:26px}.crumbs a{color:var(--link);font-weight:600}
 @media(max-width:860px){h2{font-size:22px}}
 @media(max-width:340px){.logo{font-size:13px}}
+
+/* ===== آیکون‌های رنگی نوار پایین ===== */
+@media(max-width:860px){
+.tabbar>*{gap:3px;color:var(--muted)}
+.tabbar>.on,.tabbar>[aria-expanded=true]{color:var(--text)}
+.tb{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;color:#fff;opacity:.55;transition:opacity .18s ease,transform .18s ease}
+.tb svg{width:18px;height:18px;fill:currentColor;stroke:none}
+.tb .ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabbar>.on .tb,.tabbar>[aria-expanded=true] .tb{opacity:1;transform:translateY(-1px)}
+}
