@@ -192,7 +192,7 @@ h2{font-size:25px}
 #lb button{display:block;margin:8px auto 0;width:40px;height:40px;border-radius:99px;background:#fff;color:#000;font-size:24px;line-height:1}
 
 /* صفحهٔ هر برنامه */
-.apphero{padding:28px;margin-top:12px;text-align:center}
+.apphero{padding:28px;margin:12px 0 14px;text-align:center}
 .apphero .ic.big,.apphero>.appicon{margin:auto}
 .apphero h1{font-size:30px;line-height:1.5;margin:12px 0 4px;direction:inherit}
 .apphero .seg{max-width:440px;margin:18px auto 14px}
