@@ -1,62 +1,52 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>اپ‌های قرآنی</title>
-<meta name="description" content="Quran apps for iPhone, Android and Windows: Azkar and Quran Kareem Mushaf Hifzi.">
-<meta property="og:title" content="Quran Apps">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اپ‌های یاسر | Yaser.tr</title>
+<meta name="description" content="یاسر با کمک هوش مصنوعی اپلیکیشن و ابزار می‌سازد: اذکار و قرآن کریم مصحف حفظی.">
+<meta property="og:title" content="اپ‌های یاسر">
 <meta property="og:description" content="Azkar and Quran Kareem Mushaf Hifzi for iPhone, Android and Windows.">
-<meta property="og:image" content="assets/img/quran/icon.webp">
-<meta name="theme-color" content="#061427">
+<meta property="og:image" content="https://yaser.tr/assets/img/quran/icon.webp">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Vazirmatn:wght@300..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=7">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"auto"}catch(e){}</script>
 </head>
-<body>
-<header><div class="wrap">
-  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18"/><rect x="7" y="7" width="18" height="18" transform="rotate(45 16 16)"/></svg><span data-t="brand"></span></a>
-  <nav><a href="#apps" data-t="nApps"></a><a href="#install" data-t="nGuide"></a></nav>
-  <div class="ctl">
-    <div class="seg" role="group" aria-label="Language"><button data-l="fa">فا</button><button data-l="ar">ع</button><button data-l="en">EN</button></div>
-    <button class="tg" id="tg" aria-label="Theme"></button>
+<body data-page="index">
+<header><nav class="bar">
+  <a class="logo" href="index.html"><span class="ic b" data-ic="book"></span><span data-i="brand"></span></a>
+  <span class="tabs"><a class="tab" href="apps.html" data-i="apps"></a> <a class="tab" href="how.html" data-i="how"></a></span>
+  <details><summary><span data-i="more"></span><svg class="ch dn" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="menu">
+      <a href="apps.html"><span class="ic b" data-ic="grid"></span><span data-i="apps"></span></a>
+      <a href="how.html"><span class="ic g" data-ic="check"></span><span data-i="how"></span></a>
+      <a data-link="contact"><span class="ic o" data-ic="chat"></span><span data-i="talk"></span></a>
+      <a href="settings.html"><span class="ic p" data-ic="gear"></span><span data-i="set"></span></a>
+      <a href="support.html"><span class="ic o" data-ic="heart"></span><span data-i="support"></span></a>
+    </div>
+  </details>
+  <div class="end">
+    <label class="search" id="navsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg><input data-ph="ph"></label>
+    <a href="settings.html" class="tab" aria-label="Settings"><svg class="gr" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19.61 9.89L22.25 10.24L22.25 13.76L19.61 14.11L18.87 15.89L20.49 18.00L18.00 20.49L15.89 18.87L14.11 19.61L13.76 22.25L10.24 22.25L9.89 19.61L8.11 18.87L6.00 20.49L3.51 18.00L5.13 15.89L4.39 14.11L1.75 13.76L1.75 10.24L4.39 9.89L5.13 8.11L3.51 6.00L6.00 3.51L8.11 5.13L9.89 4.39L10.24 1.75L13.76 1.75L14.11 4.39L15.89 5.13L18.00 3.51L20.49 6.00L18.87 8.11ZM8.4 12a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0-7.2 0Z"/></svg></a>
+    <a class="soc" data-link="contact" data-al="tg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2.5L11 20l3-4 4.5 3.5zM9 13.5 21 4"/></svg></a><a class="soc" data-link="email" data-al="mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg></a>
   </div>
-</div></header>
-
-<main id="top">
-<div class="hero"><div class="wrap">
-  <div class="txt">
-    <div class="chips" id="chips"></div>
-    <h1 data-t="h1"></h1>
-    <p class="lead" data-t="lead"></p>
-    <div class="acts"><a class="cta" href="#apps" data-t="cta"></a><a class="ghost" href="#install" data-t="nGuide"></a></div>
+</nav></header>
+<main><div class="">
+  <div class="hero">
+    <h1>YASER<sup>TR</sup></h1>
+    <p class="muted" data-i="sub"></p>
+    <p class="intro" data-i="intro"></p>
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg><input id="q" data-ph="ph"></label>
+    <div class="chips"><span data-i="chip1"></span><span data-i="chip2"></span></div>
   </div>
-  <div class="stage" aria-hidden="true">
-    <svg class="star" viewBox="0 0 400 400" id="star"></svg>
-    <div class="phone p1"><img src="assets/img/quran/ios-read-light.webp" alt=""></div>
-    <div class="phone p2"><img src="assets/img/azkar/ios-home.webp" alt=""></div>
+  <div class="card list big-list">
+    <div class="head"><span data-i="apps"></span><a href="apps.html"><span data-i="all"></span> <svg class="ch" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a></div>
+    <a class="row item" href="azkar.html"><span class="ic g" data-ic="beads"></span><div><b data-i="a1"></b><small data-i="a1d"></small></div><em><svg class="ch" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></em></a>
+    <a class="row item" href="quran.html"><img width="192" height="192" class="appicon sm" src="assets/img/quran/icon.webp" alt=""><div><b data-i="a2"></b><small data-i="a2d"></small></div><em><svg class="ch" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></em></a>
   </div>
-</div></div>
-
-<section id="apps"><div class="wrap">
-  <div class="sh"><h2 data-t="secT"></h2><p data-t="secP"></p></div>
-  <div id="grid"></div>
-</div></section>
-
-<section id="install"><div class="wrap">
-  <div class="sh"><h2 data-t="gT"></h2></div>
-  <div class="gd" id="gd"></div>
-</div></section>
-</main>
-
-<footer><div class="wrap"><span data-t="foot"></span><small>© <span id="yr"></span></small></div></footer>
-
-<dialog id="lb"><img alt=""></dialog>
-
-<script src="assets/js/config.js"></script>
-<script src="assets/js/i18n.js"></script>
-<script src="assets/js/app.js"></script>
+  <a class="card row supportcard" href="support.html"><span class="ic o" data-ic="heart"></span><div><b data-i="support"></b><small data-i="supportP"></small></div><em><svg class="ch" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></em></a>
+</div></main>
+<script src="assets/js/app.js?v=7"></script>
 </body>
 </html>
