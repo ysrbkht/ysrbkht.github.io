@@ -1,0 +1,28 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حساب‌بان پریمیوم</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light;--bg:#f4f7f8;--card:#fff;--ink:#1e293b;--mute:#5b677a;--line:#d5dde5;--g:#0f766e;--sel:#e3f3f0}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f172a;--card:#1e293b;--ink:#e8edf5;--mute:#a7b2c4;--line:#334155;--g:#2dd4bf;--sel:#134e4a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.9 Vazirmatn,Tahoma,sans-serif}
+main{max-width:620px;margin:auto;padding:24px 16px}h1{font-size:1.7rem;margin:0}h2{font-size:1.15rem;margin:28px 0 8px}a{color:var(--g)}
+header{background:linear-gradient(135deg,#1e293b,#3730a3);color:#f3dca6;border-radius:18px;padding:22px}header h1{color:#fff}
+table{width:100%;border-collapse:collapse;background:var(--card)}td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:center}td:first-child{text-align:start}
+label.p{display:flex;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;cursor:pointer}
+label.p:has(:checked){border-color:var(--g);background:var(--sel)}label.p span{margin-inline-start:auto;text-align:end}del{color:var(--mute);font-size:.8rem;margin-inline-end:8px}small{color:var(--mute)}
+input[type=email]{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+button{width:100%;margin-top:10px;padding:12px;border:0;border-radius:12px;background:#0f766e;color:#fff;font:700 1rem Vazirmatn,Tahoma;cursor:pointer}
+</style></head><body><main><a href="hesabban.html">بازگشت به صفحه حساب‌بان</a><header><h1>حساب‌بان پریمیوم</h1>مشتریان نامحدود و ذخیره خودکار حساب‌های شما</header>
+<h2>رایگان و پریمیوم</h2><table><tr><th></th><th>رایگان</th><th>پریمیوم</th></tr>
+<tr><td>دخل و خرج</td><td>۱۰۰</td><td>نامحدود</td></tr><tr><td>مشتریان</td><td>۱۰</td><td>نامحدود</td></tr>
+<tr><td>ذخیره ابری خودکار</td><td>—</td><td>✓</td></tr><tr><td>انتقال به گوشی جدید</td><td>دستی</td><td>خودکار</td></tr></table>
+<form id="f"><h2>پلان خود را انتخاب کنید</h2><label class="p"><input type="radio" name="p" value="سه ماهه - ۱۳۵ افغانی"><b>سه ماهه</b><small>۱۰٪ تخفیف</small><span><del>۱۵۰</del><b>۱۳۵ افغانی</b></span></label><label class="p"><input type="radio" name="p" value="شش ماهه - ۲۴۰ افغانی"><b>شش ماهه</b><small>۲۰٪ تخفیف</small><span><del>۳۰۰</del><b>۲۴۰ افغانی</b></span></label><label class="p"><input type="radio" name="p" value="یک ساله - ۳۶۰ افغانی" checked><b>یک ساله</b><small>۴۰٪ تخفیف</small><span><del>۶۰۰</del><b>۳۶۰ افغانی</b></span></label><label class="p"><input type="radio" name="p" value="مادام‌العمر - ۷۰۰ افغانی"><b>مادام‌العمر</b><small>۵۰٪ تخفیف</small><span><del>۱۴۰۰</del><b>۷۰۰ افغانی</b></span></label>
+<h2>ایمیل حساب شما در اپ</h2><input type="email" id="e" required dir="ltr" placeholder="name@example.com">
+<button name="via" value="tg">درخواست در تلگرام</button><button name="via" value="mail">درخواست با ایمیل</button><p id="s" role="status"></p></form>
+<h2>بعد از ارسال چه می‌شود؟</h2><ol><li>روش پرداخت را برای شما می‌فرستیم.</li><li>بعد از پرداخت، حساب شما را فعال می‌کنیم.</li><li>در اپ «بررسی وضعیت حساب» را بزنید.</li></ol>
+<small>اگر راضی نبودید، تا ۷ روز پس از خرید پول شما بازگشت داده می‌شود.</small></main>
+<script>
+f.onsubmit=ev=>{ev.preventDefault();
+const m='سلام، می‌خواهم حساب‌بان پریمیوم را فعال کنم.\nپلان: '+f.querySelector('[name=p]:checked').value+'\nEmail: '+e.value;
+navigator.clipboard?.writeText(m).catch(()=>{});
+s.textContent='متن درخواست آماده شد. اگر خودکار نوشته نشد، آن را Paste کنید.';
+location.href=ev.submitter?.value==='mail'?'mailto:mail@yaser.tr?subject=HesabBan%20Premium&body='+encodeURIComponent(m):'https://t.me/YBAKHTIAR?text='+encodeURIComponent(m)}
+</script></body></html>
