@@ -1,6 +1,6 @@
 const LINKS={azkarIos:"https://yaser.tr/zikr/",azkarAndroid:"https://github.com/ysrbkht/ysrbkht.github.io/releases/download/v1/Azkar-1.0.0.apk",azkarWindows:"https://yaser.tr/zikr/",quranIos:"https://yaser.tr/q/",quranAndroid:"",quranWindows:"https://github.com/ysrbkht/ysrbkht.github.io/releases/download/v1/QuranKarim-Setup-1.0.0.exe",quranStore:"https://apps.microsoft.com/detail/9N96PRC97HQM",contact:"https://t.me/YBAKHTIAR",email:"mailto:mail@yaser.tr",channel:"https://t.me/YaserAgent",monabbeh:"https://t.me/monabbehbot",arabiati:"https://t.me/Arabiatibot",
-// هر راه پرداخت که نشانی داشته باشد در صفحهٔ «حمایت مالی» دیده می‌شود
-paypal:"https://paypal.me/YaserBakhtiar",kofi:"",coffee:""};
+// راه‌های تماس
+whatsapp:"https://wa.me/93775044433"};
 // [فارسی، عربی، انگلیسی]
 const T={
 apps:["برنامه‌ها","التطبيقات","Apps"],how:["روش کار","طريقة العمل","How I work"],more:["بیشتر","المزيد","More"],talk:["گفت‌وگو با من","تحدّث معي","Talk to me"],set:["تنظیمات","الإعدادات","Settings"],
@@ -70,7 +70,8 @@ const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const load=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const L=["fa","ar","en"],NATIVE=["فارسی","العربية","English"],NAMES=[["فارسی","الفارسية","Persian"],["عربی","العربية","Arabic"],["انگلیسی","الإنجليزية","English"]];
-let lp=load("lang","en"),th=load("theme","auto"),l=2;
+const Q=new URLSearchParams(location.search).get("lang");
+let lp=L.includes(Q)?Q:load("lang","fa"),th=load("theme","auto"),l=2;
 const svg=d=>`<svg class="oi" viewBox="0 0 24 24">${d}</svg>`;
 const TI={light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',auto:'<circle cx="12" cy="12" r="8"/><path fill="currentColor" d="M12 4a8 8 0 010 16z"/>',dark:'<path d="M20 14.500A8 8 0 019.500 4a8 8 0 1010.500 10.500z"/>'};
 const opt=(v,on,icon,name,sub)=>`<button class="row opt" role="radio" aria-checked="${on}" data-v="${v}">${icon}<div>${name}${sub?`<small>${sub}</small>`:""}</div>${on?svg('<path class="ok" d="m5 12 5 5 9-10"/>'):""}</button>`;
@@ -85,6 +86,7 @@ function paint(){
   if($("#langName")){$("#langName").textContent=(lp==="auto"?T.system[l]+" · ":"")+NATIVE[l];$("#langName").lang=L[l]}
   if($("#themes"))$("#themes").innerHTML=["light","auto","dark"].map(v=>opt(v,th===v,svg(TI[v]),T[v][l])).join("");
   if($("#langs"))$("#langs").innerHTML=opt("auto",lp==="auto","",T.system[l]+` · <span lang="${L[sys]}">${NATIVE[sys]}</span>`)+L.map((v,i)=>opt(v,lp===v,"",NAMES[i][l],`<span lang="${v}">${NATIVE[i]}</span>`)).join("");
+  $$("[data-hl]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.hl===L[l]));
   const d=$("[data-doc]");
   if(d){const u=LINKS.contact;d.innerHTML=`<small class="muted">${d.dataset.doc==="adhkar"?["آخرین به‌روزرسانی: ۲۴ دسامبر ۲۰۲۶","آخر تحديث: ٢٤ ديسمبر ٢٠٢٦","Last updated: 24 December 2026"][l]:T.updated[l]}</small>`+D[d.dataset.doc].map(([h,p])=>`<h3>${h[l]}</h3><p>${p[l]}</p>`).join("")+`<h3>${T.contact[l]}</h3><p>${document.body.dataset.solo?"":`<a class="lnk" href="${u}" target="_blank" rel="noopener">${T.tg[l]}: <bdi>@YBAKHTIAR</bdi></a><br>`}<a class="lnk" href="${LINKS.email}"><bdi>mail@yaser.tr</bdi></a></p>`}
   const p=document.body.dataset.page,t=p==="index"?"":T[{support:"support",azkar:"a1",quran:"a2",apps:"apps",attendance:"attName",hesabban:"hsb",monabbeh:"mnb",arabiati:"arb",how:"how",settings:"set",appearance:"look",language:"lang",contact:"reach"}[p]||p][l];
@@ -93,7 +95,7 @@ function paint(){
 let closeMenus=()=>{};
 // نوار پایین موبایل و منوی «بیشتر»
 (()=>{
-  const p=document.body.dataset.page.replace(/^(azkar|quran|attendance|hesabban|monabbeh|arabiati)$/,"apps");
+  const p=document.body.dataset.page.replace(/^(azkar|quran|attendance|hesabban|monabbeh|arabiati|hsbprivacy|hsbdelete|hsbpremium)$/,"apps");
   const line={index:'<path d="m3 11 9-7 9 7M5.5 9.5V20h13V9.5M10 20v-6h4v6"/>',apps:'<path d="M12 3 4 7.5v9L12 21l8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>',how:'<path d="M5 20v-6M12 20V4M19 20V10"/>',language:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18"/>',more:'<path stroke-width="3.4" d="M5 12h.01M12 12h.01M19 12h.01"/>'};
   const col={index:"#0a84ff",apps:"#a550d8",how:"#33c25a",language:"#ff9a0a",more:"#8b8b91"};
   const inMore=["appearance","terms","privacy","legal","settings","support","contact"];
@@ -123,8 +125,10 @@ Object.assign(T,{updated:["آخرین به‌روزرسانی: ۲۶ دسامبر
 D.hsbprivacy=[[["دربارهٔ اپ", "حول التطبيق", "About the app"], ["این سیاست مربوط به اپ اندروید «حساب‌بان» (com.yaser.hesabban)، ساختهٔ Yaser Bakhtiar است.", "تخص هذه السياسة تطبيق «حساب‌بان» على أندرويد (com.yaser.hesabban) من تطوير Yaser Bakhtiar.", "This policy covers the HesabBan Android app (com.yaser.hesabban) by Yaser Bakhtiar."]], [["معلوماتی که نگهداری می‌شود", "البيانات المحفوظة", "Data we keep"], ["ایمیل و معلومات ورود (ایمیل یا گوگل)، نام و شماره مشتریان، معاملات، دسته‌بندی‌ها و یادداشت‌هایی که خودتان ثبت می‌کنید، و تاریخ ختم پریمیوم.", "البريد وبيانات الدخول (بالبريد أو Google)، وأسماء الزبائن وأرقامهم، والمعاملات والتصنيفات والملاحظات التي تسجلها، وتاريخ انتهاء الاشتراك المميز.", "Your email and sign-in details (email or Google), customer names and phone numbers, transactions, categories and notes you enter, and your Premium expiry date."]], [["محل ذخیره", "مكان الحفظ", "Where it is stored"], ["روی گوشی شما، و هنگام ذخیره آنلاین در Google Firebase با انتقال رمزنگاری‌شده. اگر پشتیبان‌گیری Android روشن باشد، ممکن است نسخه‌ای در حساب گوگل شما ذخیره شود.", "على هاتفك، وعند الحفظ عبر الإنترنت في Google Firebase بنقل مشفر. وإذا كان النسخ الاحتياطي في أندرويد مفعلًا فقد تُحفظ نسخة في حسابك على Google.", "On your phone and, when saved online, in Google Firebase, encrypted in transit. If Android backup is on, a copy may be kept in your Google account."]], [["استفاده و اشتراک‌گذاری", "الاستخدام والمشاركة", "Use and sharing"], ["معلومات فقط برای کار اپ استفاده می‌شود. فروخته نمی‌شود و اپ تبلیغ ندارد. گزارش PDF و فایل پشتیبان را فقط خودتان می‌فرستید.", "تُستخدم البيانات لتشغيل التطبيق فقط، ولا تُباع، ولا توجد إعلانات. تقارير PDF وملفات النسخ لا يرسلها أحد غيرك.", "Data is used only to run the app. It is not sold and the app has no ads. PDF reports and backup files are shared only by you."]], [["اجازه‌ها و امنیت", "الأذونات والأمان", "Permissions and security"], ["اپ از اینترنت و وضعیت شبکه استفاده می‌کند. می‌توانید پین کد بگذارید.", "يستخدم التطبيق الإنترنت وحالة الشبكة، ويمكنك تعيين رمز PIN.", "The app uses internet and network state permissions. You can set a PIN lock."]], [["حذف معلومات", "حذف البيانات", "Deleting your data"], ["<a class=\"lnk\" href=\"hesabban-delete.html\" target=\"_self\">روش حذف حساب</a>", "<a class=\"lnk\" href=\"hesabban-delete.html\" target=\"_self\">طريقة حذف الحساب</a>", "<a class=\"lnk\" href=\"hesabban-delete.html\" target=\"_self\">How to delete your account</a>"]]];
 D.hsbdelete=[[["دربارهٔ اپ", "حول التطبيق", "About the app"], ["این سیاست مربوط به اپ اندروید «حساب‌بان» (com.yaser.hesabban)، ساختهٔ Yaser Bakhtiar است.", "تخص هذه السياسة تطبيق «حساب‌بان» على أندرويد (com.yaser.hesabban) من تطوير Yaser Bakhtiar.", "This policy covers the HesabBan Android app (com.yaser.hesabban) by Yaser Bakhtiar."]], [["حذف از داخل اپ", "من داخل التطبيق", "Inside the app"], ["تنظیمات ← حذف حساب، سپس تأیید کنید.", "الإعدادات ← حذف الحساب، ثم أكّد.", "Settings → Delete account, then confirm."]], [["بدون اپ", "دون التطبيق", "Without the app"], ["از ایمیل ثبت‌شده خود به <a class=\"lnk\" href=\"mailto:mail@yaser.tr?subject=HesabBan%20account%20deletion\">mail@yaser.tr</a> درخواست حذف بفرستید.", "أرسل طلب الحذف من بريدك المسجل إلى <a class=\"lnk\" href=\"mailto:mail@yaser.tr?subject=HesabBan%20account%20deletion\">mail@yaser.tr</a>.", "Email your deletion request from your registered address to <a class=\"lnk\" href=\"mailto:mail@yaser.tr?subject=HesabBan%20account%20deletion\">mail@yaser.tr</a>."]], [["چه چیزی حذف می‌شود", "ما الذي يُحذف", "What is deleted"], ["حساب، مشتریان و معاملات از گوشی و ابر برای همیشه حذف می‌شود و پریمیوم از بین می‌رود.", "يُحذف الحساب والزبائن والمعاملات من الهاتف والسحابة نهائيًا، ويُلغى الاشتراك المميز.", "Your account, customers and transactions are permanently deleted from the phone and cloud, and Premium is lost."]], [["چه چیزی ممکن است بماند", "ما قد يبقى", "What may remain"], ["سابقه فعال‌سازی پریمیوم (شناسه حساب و تاریخ ختم) تا زمانی که حذف آن را با ایمیل بخواهید می‌ماند. فایل‌هایی که خودتان ذخیره یا فرستاده‌اید نزد خودتان می‌ماند.", "يبقى سجل التفعيل (معرّف الحساب وتاريخ الانتهاء) إلى أن تطلب حذفه بالبريد. وتبقى لديك الملفات التي حفظتها أو أرسلتها.", "The Premium activation record (account ID and expiry date) stays until you ask us by email to remove it. Files you saved or shared stay with you."]]];
 Object.assign(T,{"hsbprivacy": ["حریم خصوصی حساب‌بان", "خصوصية حساب‌بان", "HesabBan Privacy Policy"], "hsbdelete": ["حذف حساب حساب‌بان", "حذف حساب حساب‌بان", "Delete your HesabBan account"]});
-const TRAIL={apps:["apps"],azkar:["apps","a1"],quran:["apps","a2"],attendance:["apps","useful","attName"],hesabban:["apps","useful","hsb"],monabbeh:["apps","bots","mnb"],arabiati:["apps","bots","arb"],how:["how"],support:["support"],settings:["set"],appearance:["set","look"],language:["set","lang"],contact:["set","reach"],terms:["set","terms"],privacy:["set","privacy"],legal:["set","legal"]};
-const HREF={apps:"apps.html",set:"settings.html",useful:"apps.html",bots:"apps.html"};
+T.hsbpremium=["حساب‌بان پریمیوم","حساب‌بان المميز","HesabBan Premium"];
+Object.assign(T,{tgName:["تلگرام","تيليجرام","Telegram"],waName:["واتساب","واتساب","WhatsApp"],supportAsk:["برای حمایت مالی، در تلگرام یا واتساب به ما پیام دهید.","للدعم المالي راسلنا على تيليجرام أو واتساب.","To support us financially, message us on Telegram or WhatsApp."]});
+const TRAIL={hsbprivacy:["apps","useful","hsb","privacy"],hsbdelete:["apps","useful","hsb","hsbDel"],hsbpremium:["apps","useful","hsb","hsbBuy"],apps:["apps"],azkar:["apps","a1"],quran:["apps","a2"],attendance:["apps","useful","attName"],hesabban:["apps","useful","hsb"],monabbeh:["apps","bots","mnb"],arabiati:["apps","bots","arb"],how:["how"],support:["support"],settings:["set"],appearance:["set","look"],language:["set","lang"],contact:["set","reach"],terms:["set","terms"],privacy:["set","privacy"],legal:["set","legal"]};
+const HREF={hsb:"hesabban.html",apps:"apps.html",set:"settings.html",useful:"apps.html",bots:"apps.html"};
 function crumbs(pg){
   const t=TRAIL[pg],box=$("main .page");if(!t||!box)return;
   box.querySelector(".crumbs")?.remove();
@@ -133,7 +137,7 @@ function crumbs(pg){
 }
 function setup(){
   crumbs(document.body.dataset.page);
-  const pg=document.body.dataset.page,isApp=["azkar","quran","attendance","hesabban","monabbeh","arabiati"].includes(pg),sec=isApp?"apps":pg;
+  const pg=document.body.dataset.page,isApp=["hsbprivacy","hsbdelete","hsbpremium","azkar","quran","attendance","hesabban","monabbeh","arabiati"].includes(pg),sec=isApp?"apps":pg;
   $$("[data-ic]").forEach(e=>e.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${I[e.dataset.ic]}</svg>`);
   $$("[data-bi]").forEach(e=>e.innerHTML=BI[e.dataset.bi]);
   $$("[data-pay]").forEach(a=>a.hidden=!LINKS[a.dataset.link]);
@@ -171,7 +175,8 @@ history.scrollRestoration="manual";
 addEventListener("popstate",e=>go(location.href,false,e.state?.y));
 document.addEventListener("click",e=>{
   const c=x=>e.target.closest(x);let t;
-  if(t=c("#themes [data-v]")){th=t.dataset.v;save("theme",th);paint()}
+  if(t=c("[data-hl]")){lp=t.dataset.hl;save("lang",lp);const u=new URL(location.href);if(u.searchParams.has("lang")){u.searchParams.delete("lang");history.replaceState(history.state,"",u)}paint()}
+  else if(t=c("#themes [data-v]")){th=t.dataset.v;save("theme",th);paint()}
   else if(t=c("#langs [data-v]")){lp=t.dataset.v;save("lang",lp);$("#find").value="";paint()}
   else if(t=c("[data-os]")){$$("[data-os]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.os===t.dataset.os));$$("[data-p]").forEach(x=>x.hidden=x.dataset.p!==t.dataset.os)}
   else if(t=c(".strip button")){const i=t.querySelector("img"),v=lb.querySelector("img");v.src=i.src;v.alt=i.alt;lb.showModal()}
@@ -185,3 +190,4 @@ document.addEventListener("click",e=>{
 document.addEventListener("input",e=>{const i=e.target;if(i.id==="find")filter("#langs .row",i.value);if(i.id==="q")filter(".item",i.value)});
 $("#navsearch input").onkeydown=e=>{if(e.key!=="Enter")return;const u="index.html?q="+encodeURIComponent(e.target.value);location.protocol==="file:"?location.assign(u):go(new URL(u,location.href).href,true)};
 setup();
+
