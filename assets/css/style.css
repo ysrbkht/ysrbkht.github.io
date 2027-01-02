@@ -285,3 +285,8 @@ h2{font-size:24px}
 @media(max-width:340px){.bar .end{gap:2px}}
 
 .apphero p+.get{margin-top:18px}
+
+.logo img{width:32px;height:32px;border-radius:9px}
+.herologo{display:block;width:96px;height:96px;border-radius:22px;margin:0 auto 12px}
+.wxshots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 12px;margin:14px 0}
+.wxshots img{width:230px;height:auto;flex:none;border-radius:18px;scroll-snap-align:start;border:1px solid rgba(128,128,128,.25)}
